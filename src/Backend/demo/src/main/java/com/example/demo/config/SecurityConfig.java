@@ -133,6 +133,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/servicos").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/servicos/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/servicos/**").hasRole("ADMIN")
+                        .requestMatchers("/api/clientes", "/api/clientes/**")
+                        .hasAnyRole("ADMIN", "FUNCIONARIO")
+                        .requestMatchers("/api/veiculos", "/api/veiculos/**")
+                        .hasAnyRole("ADMIN", "FUNCIONARIO")
                         .anyRequest().authenticated())
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, exception) ->

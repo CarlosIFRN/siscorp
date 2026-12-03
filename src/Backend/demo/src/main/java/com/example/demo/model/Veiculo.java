@@ -12,30 +12,34 @@ public class Veiculo {
     @Column(name = "id_veiculo")
     private Integer idVeiculo;
 
-    @Column(nullable = false, unique = true, length = 10)
+    @Column(name = "placa_veiculo", nullable = false, unique = true, length = 10)
     private String placa;
 
-    @Column(nullable = false, length = 50)
+    @Column(name = "marca", nullable = false, length = 50)
     private String marca;
 
-    @Column(nullable = false, length = 80)
+    @Column(name = "modelo_veiculo", nullable = false, length = 80)
     private String modelo;
 
-    @Column
+    @Column(name = "ano")
     private Integer ano;
 
-    @Column(length = 30)
+    @Column(name = "cor", length = 30)
     private String cor;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo_veiculo", nullable = false, length = 30)
     private TipoVeiculo tipoVeiculo;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "observacoes", columnDefinition = "TEXT")
     private String observacoes;
 
-    @Column(nullable = false)
+    @Column(name = "ativo", nullable = false)
     private Boolean ativo = true;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_cliente", nullable = false)
+    private Cliente cliente;
 
     public Veiculo() {
     }
@@ -111,5 +115,12 @@ public class Veiculo {
     public void setAtivo(Boolean ativo) {
         this.ativo = ativo;
     }
-}
 
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+}

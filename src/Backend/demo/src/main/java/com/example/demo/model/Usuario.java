@@ -29,8 +29,12 @@ public class Usuario {
     @Column(name = "tipo_usuario", nullable = false, length = 30)
     private TipoUsuario tipoUsuario;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_empresa", foreignKey = @ForeignKey(name = "fk_usuario_empresa"))
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(
+            name = "id_empresa",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_usuario_empresa")
+    )
     private Empresa empresa;
 
     public Usuario() {}
