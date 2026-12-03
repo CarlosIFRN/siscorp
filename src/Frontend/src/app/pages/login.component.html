@@ -1,0 +1,87 @@
+<div class="auth-screen">
+  <section class="auth-showcase" aria-label="Sobre o CWOS">
+    <a class="auth-brand" routerLink="/login" aria-label="CWOS, página de acesso">
+      <span class="auth-brand-mark"><app-icon name="drop" /></span>
+      <span><strong>CWOS</strong><small>GESTÃO DO LAVA-JATO</small></span>
+    </a>
+
+    <div class="auth-showcase-copy">
+      <span class="auth-overline">GESTÃO EM UM SÓ LUGAR</span>
+      <h1>Mais tempo para cuidar do que importa.</h1>
+      <p>Agenda, operação e financeiro conectados para o seu lava-jato seguir em frente.</p>
+    </div>
+
+    <div class="auth-preview-card">
+      <span class="auth-preview-icon"><app-icon name="shield" /></span>
+      <span><small>SEU ESPAÇO DE TRABALHO</small><strong>Seu negócio, em um só lugar</strong></span>
+      <span class="auth-preview-status"><i></i> Acesso</span>
+    </div>
+
+    <footer>© 2026 CWOS · Gestão inteligente para o seu negócio</footer>
+  </section>
+
+  <main class="auth-main">
+    <div class="auth-form-wrap">
+      <a class="auth-mobile-brand" routerLink="/login" aria-label="CWOS, página de acesso">
+        <span class="auth-brand-mark"><app-icon name="drop" /></span><strong>CWOS</strong>
+      </a>
+
+      <span class="auth-overline auth-overline-dark">ACESSO À CONTA</span>
+      <h2>Entre no seu espaço</h2>
+      <p class="auth-intro">Entre com seu e-mail e senha cadastrados.</p>
+
+      <form class="auth-login-form" [formGroup]="form" (ngSubmit)="signIn()" method="post" novalidate>
+        <label for="login-email">E-mail</label>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          placeholder="voce@empresa.com"
+          [formControl]="email"
+          [attr.aria-invalid]="email.invalid && email.touched"
+          [attr.aria-describedby]="email.invalid && email.touched ? 'email-error' : null"
+        >
+        @if (email.invalid && email.touched) {
+          <span id="email-error" class="auth-field-error" role="alert">Digite um endereço de e-mail válido.</span>
+        }
+        <div class="auth-password-heading">
+          <label for="login-password">Senha</label>
+          <button type="button" class="auth-forgot-button" (click)="requestPasswordReset()">Esqueci minha senha</button>
+        </div>
+        <div class="auth-password-field">
+          <input
+            id="login-password"
+            name="password"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            autocomplete="current-password"
+            required
+            placeholder="Digite sua senha"
+            [formControl]="password"
+            [attr.aria-invalid]="password.invalid && password.touched"
+            [attr.aria-describedby]="password.invalid && password.touched ? 'password-error' : null"
+          >
+          <button
+            type="button"
+            class="auth-password-toggle"
+            [attr.aria-label]="passwordVisible() ? 'Ocultar senha' : 'Mostrar senha'"
+            [attr.aria-pressed]="passwordVisible()"
+            (click)="togglePasswordVisibility()"
+          >{{ passwordVisible() ? 'Ocultar' : 'Mostrar' }}</button>
+        </div>
+        @if (password.invalid && password.touched) {
+          <span id="password-error" class="auth-field-error" role="alert">Digite sua senha.</span>
+        }
+        <button class="auth-email-button" type="submit" [disabled]="loading()">{{ loading() ? "Entrando..." : "Entrar" }} <app-icon name="arrow" /></button>
+      </form>
+
+      @if (notice()) {
+        <p class="auth-notice" role="status">{{ notice() }}</p>
+      }
+
+    </div>
+
+    <footer class="auth-main-footer">É cliente? <a routerLink="/agendar">Agende uma lavagem <app-icon name="arrow" /></a></footer>
+  </main>
+</div>
