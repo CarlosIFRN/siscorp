@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:8080/api/veiculos
+@veiculoId = 1
+@authToken = seu_token_jwt_aqui
+
+### Listar todos os veículos
+GET {{baseUrl}}
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### Buscar veículo por ID
+GET {{baseUrl}}/{{veiculoId}}
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### Cadastrar novo veículo
+POST {{baseUrl}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "marca": "Toyota",
+  "modelo": "Corolla",
+  "ano": 2024,
+  "placa": "ABC1D23",
+  "cor": "Prata"
+}
+
+###
+
+### Atualizar veículo existente
+PUT {{baseUrl}}/{{veiculoId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "marca": "Toyota",
+  "modelo": "Corolla XEi",
+  "ano": 2025,
+  "placa": "ABC1D23",
+  "cor": "Preto"
+}
+
+###
+
+### Excluir veículo
+DELETE {{baseUrl}}/{{veiculoId}}
+Authorization: Bearer {{authToken}}
