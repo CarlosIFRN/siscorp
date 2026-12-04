@@ -168,6 +168,99 @@ class UsuarioSecurityIntegrationTest {
         );
     }
 
+    @Test
+    void administradorConsegueCadastrarUsuariosComDiferentesPapeis() throws Exception {
+
+        Empresa empresa = empresas.findAll()
+                .stream()
+                .findFirst()
+                .orElseThrow();
+
+        HttpResponse<String> respostaLogin =
+                login("admin@test.local", "SenhaAdmin123");
+
+        assertEquals(
+                200,
+                respostaLogin.statusCode(),
+                "O administrador não conseguiu realizar o login: "
+                        + respostaLogin.body()
+        );
+
+        String tokenAdmin = extrairCampoJson(
+                respostaLogin.body(),
+                "accessToken"
+        );
+
+        assertNotNull(tokenAdmin);
+        assertFalse(tokenAdmin.isBlank());
+
+        String corpoFuncionario = """
+            {
+                "nome": "Funcionario HTTP",
+                "email": "funcionario.http@test.local",
+                "senha": "SenhaFunc123",
+                "telefone": "84999990001",
+                "tipoUsuario": "Funcionario",
+                "idEmpresa": %d
+            }
+            """.formatted(empresa.getIdEmpresa());
+
+        HttpResponse<String> respostaFuncionario = post(
+                "/api/usuarios",
+                tokenAdmin,
+                corpoFuncionario
+        );
+
+        assertEquals(
+                201,
+                respostaFuncionario.statusCode(),
+                "Falha ao cadastrar funcionário: "
+                        + respostaFuncionario.body()
+        );
+
+        Usuario funcionario = repository
+                .findByEmailUsuario("funcionario.http@test.local")
+                .orElseThrow();
+
+        assertEquals(
+                TipoUsuario.Funcionario,
+                funcionario.getTipoUsuario()
+        );
+
+        String corpoCliente = """
+            {
+                "nome": "Cliente HTTP",
+                "email": "cliente.http@test.local",
+                "senha": "SenhaCli123",
+                "telefone": "84999990002",
+                "tipoUsuario": "Cliente",
+                "idEmpresa": %d
+            }
+            """.formatted(empresa.getIdEmpresa());
+
+        HttpResponse<String> respostaCliente = post(
+                "/api/usuarios",
+                tokenAdmin,
+                corpoCliente
+        );
+
+        assertEquals(
+                201,
+                respostaCliente.statusCode(),
+                "Falha ao cadastrar cliente: "
+                        + respostaCliente.body()
+        );
+
+        Usuario cliente = repository
+                .findByEmailUsuario("cliente.http@test.local")
+                .orElseThrow();
+
+        assertEquals(
+                TipoUsuario.Cliente,
+                cliente.getTipoUsuario()
+        );
+    }
+
     private HttpResponse<String> login(String email, String senha)
             throws Exception {
 
@@ -233,6 +326,25 @@ class UsuarioSecurityIntegrationTest {
 
         return client.send(
                 requestBuilder.build(),
+                HttpResponse.BodyHandlers.ofString()
+        );
+    }
+
+    private HttpResponse<String> post(
+            String caminho,
+            String token,
+            String json
+    ) throws Exception {
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://127.0.0.1:" + port + caminho))
+                .header("Content-Type", "application/json")
+                .header("Authorization", "Bearer " + token)
+                .POST(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+
+        return client.send(
+                request,
                 HttpResponse.BodyHandlers.ofString()
         );
     }
