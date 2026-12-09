@@ -1,5 +1,5 @@
 <section class="api-panel api-server-agenda" aria-labelledby="server-agenda-title">
-  <div class="api-panel-heading"><div><span class="admin-kicker">API SPRING BOOT</span><h2 id="server-agenda-title">Agendamentos do servidor</h2><p>A API exige autenticação para consultar registros. Esta interface não envia credenciais.</p></div><button type="button" (click)="load()" [disabled]="loading()">Consultar API</button></div>
+  <div class="api-panel-heading"><div><span class="admin-kicker">API SPRING BOOT</span><h2 id="server-agenda-title">Agendamentos do servidor</h2><p>Os registros desta seção vêm da API e usam a conta conectada.</p></div><button type="button" (click)="load()" [disabled]="loading()">Consultar API</button></div>
   @if (loaded() && error()) { <p class="api-form-error" role="alert">{{ error() }}</p> }
   @if (available()) {
     @if (notice()) { <p class="api-notice" role="status">{{ notice() }}</p> }

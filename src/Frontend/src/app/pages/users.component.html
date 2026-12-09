@@ -1,6 +1,6 @@
 <section class="api-page" aria-labelledby="users-title">
   <header class="api-page-heading"><div><span class="admin-kicker">ADMINISTRAÇÃO · DADOS DO SERVIDOR</span><h1 id="users-title" tabindex="-1">Usuários</h1><p>Cadastro conectado à API do Spring Boot.</p></div></header>
-  <p class="api-local-caption">A API de usuários exige autenticação de administrador. Esta interface não envia credenciais.</p>
+  <p class="api-local-caption">A API de usuários exige autenticação de administrador. As credenciais da conta conectada são enviadas em cada requisição.</p>
   <button type="button" class="admin-primary" (click)="load()" [disabled]="loading()">Consultar API</button>
   @if (loaded()) {
     @if (error()) { <div class="admin-alert" role="alert">{{ error() }} <button type="button" (click)="load()">Tentar novamente</button></div> }

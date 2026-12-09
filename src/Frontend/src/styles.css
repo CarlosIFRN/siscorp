@@ -70,3 +70,4 @@
 @media(max-width:1150px){.bi-insights,.bi-bottom{grid-template-columns:1fr}}
 @media(max-width:760px){.bi-dashboard{gap:17px}.bi-section-heading{align-items:start;flex-direction:column;gap:5px}.bi-toolbar{align-items:flex-start;flex-direction:column}.bi-finance-grid{grid-template-columns:1fr}.bi-finance-grid>div{min-height:90px}.bi-insights{gap:16px}.bi-chart{gap:5px;padding:18px 14px 5px}.bi-card-note{padding-left:14px;padding-right:14px}.bi-mix-list{padding-left:16px;padding-right:16px}.bi-unavailable{white-space:normal;text-align:center}}
 .bi-chart-empty{display:grid;place-items:center;min-height:190px;padding:24px;color:#9aadc7;font-size:12px;text-align:center}
+.login-error{color:#b3444f;font-size:12px;line-height:1.5;margin:0}

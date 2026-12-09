@@ -1,6 +1,7 @@
 import { Component, computed, HostListener, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { dateKey } from '../core/crm.service';
+import { AuthService } from '../core/auth.service';
 import {
   categoryName, EXPENSE_CATEGORIES, ExpenseCategory, FinanceRole, FinanceService,
   methodName, PAYMENT_METHODS, PaymentMethod, parseMoneyCents
@@ -18,9 +19,10 @@ type FinanceModal = 'payment' | 'expense' | 'confirm' | null;
 export class FinanceComponent implements OnInit {
   readonly finance = inject(FinanceService);
   readonly patio = inject(PatioService);
+  readonly auth = inject(AuthService);
   readonly today = dateKey(new Date());
   readonly selectedDate = signal(this.today);
-  readonly rolePreview = signal<FinanceRole>('FUNCIONARIO');
+  readonly role = computed<FinanceRole>(() => this.auth.user()?.tipoUsuario === 'Admin' ? 'ADMIN' : 'FUNCIONARIO');
   readonly methodFilter = signal<PaymentMethod | 'TODAS'>('TODAS');
   readonly modal = signal<FinanceModal>(null);
   readonly selectedOrderId = signal<number | null>(null);
@@ -43,7 +45,7 @@ export class FinanceComponent implements OnInit {
   readonly movements = computed(() => this.finance.movementsFor(this.selectedDate(), this.methodFilter()));
   readonly closing = computed(() => this.finance.closingFor(this.selectedDate()));
   readonly selectedOrder = computed(() => this.patio.orders().find(order => order.id === this.selectedOrderId()) ?? null);
-  readonly historical = computed(() => this.rolePreview() === 'ADMIN'
+  readonly historical = computed(() => this.role() === 'ADMIN'
     ? this.finance.historicalClosings('ADMIN') : []);
   readonly canOperate = computed(() => this.selectedDate() === this.today && !this.finance.closingFor(this.today)
     && !this.finance.error() && !this.patio.error());
@@ -65,16 +67,8 @@ export class FinanceComponent implements OnInit {
 
   ngOnInit(): void { this.patio.refresh(); this.finance.refresh(); }
 
-  selectRole(value: string): void {
-    if (value !== 'FUNCIONARIO' && value !== 'ADMIN') return;
-    this.rolePreview.set(value);
-    if (value === 'FUNCIONARIO') this.selectedDate.set(this.today);
-    this.methodFilter.set('TODAS');
-    this.closeModal();
-  }
-
   selectDate(value: string): void {
-    if (this.rolePreview() !== 'ADMIN' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value > this.today) return;
+    if (this.role() !== 'ADMIN' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value > this.today) return;
     this.selectedDate.set(value);
     this.methodFilter.set('TODAS');
     this.notice.set('');
@@ -109,7 +103,7 @@ export class FinanceComponent implements OnInit {
   }
 
   openExpense(): void {
-    if (!this.canOperate() || this.rolePreview() !== 'ADMIN') return;
+    if (!this.canOperate() || this.role() !== 'ADMIN') return;
     this.expenseDescription = '';
     this.expenseCategory = 'INSUMOS';
     this.expenseAmount = '';
@@ -123,7 +117,7 @@ export class FinanceComponent implements OnInit {
   saveExpense(): void {
     try {
       this.finance.recordExpense(this.expenseDescription, this.expenseCategory,
-        this.expenseAmount, this.expenseMethod, this.expenseResponsible, this.rolePreview());
+        this.expenseAmount, this.expenseMethod, this.expenseResponsible, this.role());
       this.modal.set(null);
       this.formError.set('');
       this.notice.set('Despesa registrada no caixa de hoje.');
@@ -132,7 +126,7 @@ export class FinanceComponent implements OnInit {
   }
 
   prepareClose(): void {
-    if (this.rolePreview() !== 'ADMIN' || this.closing()) return;
+    if (this.role() !== 'ADMIN' || this.closing()) return;
     this.formError.set('');
     try {
       parseMoneyCents(this.countedCash(), true);
@@ -144,7 +138,7 @@ export class FinanceComponent implements OnInit {
 
   confirmClose(): void {
     try {
-      this.finance.closeDay(this.selectedDate(), this.countedCash(), this.closingResponsible, this.rolePreview());
+      this.finance.closeDay(this.selectedDate(), this.countedCash(), this.closingResponsible, this.role());
       this.modal.set(null);
       this.formError.set('');
       this.notice.set(`Caixa de ${this.formatDay(this.selectedDate())} fechado.`);

@@ -45,4 +45,4 @@ Exemplo de cadastro:
 
 `tipoUsuario` pode ser `Cliente`, `Funcionario` ou `Admin`; se omitido na criação, assume `Funcionario`. Na atualização, omitir `senha` e `tipoUsuario` mantém os valores atuais. A API devolve `id`, `nome`, `email`, `telefone`, `ativo` e `tipoUsuario`, sem devolver a senha. O e-mail é normalizado para minúsculas e deve ser único. Um e-mail duplicado retorna HTTP 409; um ID inexistente retorna HTTP 404.
 
-O frontend ainda não envia credenciais para a API. O botão “Sair” permanece desativado até a integração do login na interface; com HTTP Basic, sair significa descartar as credenciais no cliente.
+O frontend Angular valida as credenciais em `GET /api/auth/me` e envia HTTP Basic nas chamadas `/api/**`. As credenciais ficam apenas na memória da aba; atualizar a página exige novo login. O botão Sair as descarta no Angular. O navegador ainda pode reter credenciais HTTP Basic no próprio cache; para uso fora de uma demonstração local, é necessário HTTPS e um mecanismo de sessão ou token revogável.
