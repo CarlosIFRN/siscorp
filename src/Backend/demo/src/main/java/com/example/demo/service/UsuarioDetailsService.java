@@ -1,8 +1,9 @@
-
 package com.example.demo.service;
 
 import com.example.demo.model.Usuario;
 import com.example.demo.repository.UsuarioRepository;
+
+import java.util.Locale;
 
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -23,16 +24,17 @@ public class UsuarioDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String email)
             throws UsernameNotFoundException {
 
-        Usuario usuario = repository.findByEmailUsuarioIgnoreCase(email)
+        String normalizado = email.trim().toLowerCase(Locale.ROOT);
+
+        Usuario usuario = repository.findByEmailUsuarioIgnoreCase(normalizado)
                 .orElseThrow(() -> new UsernameNotFoundException(
-                        "Usuário não encontrado"
+                        "Credenciais inválidas"
                 ));
 
-        return User.builder()
-                .username(usuario.getEmailUsuario())
+        return User.withUsername(usuario.getEmailUsuario())
                 .password(usuario.getSenhaHash())
-                .roles(usuario.getTipoUsuario().name())
                 .disabled(!usuario.isAtivo())
+                .roles(usuario.getTipoUsuario().name())
                 .build();
     }
 }
