@@ -1,6 +1,7 @@
 @baseUrl = http://localhost:8080/api/veiculos
 @veiculoId = 1
-@authToken = seu_token_jwt_aqui
+@authToken = SEU_TOKEN_JWT_AQUI
+@idCliente = 1
 
 ### Listar todos os veículos
 GET {{baseUrl}}
@@ -23,11 +24,14 @@ Content-Type: application/json
 Accept: application/json
 
 {
+  "placa": "ABC1D23",
   "marca": "Toyota",
   "modelo": "Corolla",
   "ano": 2024,
-  "placa": "ABC1D23",
-  "cor": "Prata"
+  "cor": "Prata",
+  "tipoVeiculo": "CARRO",
+  "observacoes": "Veículo de teste",
+  "idCliente": {{idCliente}}
 }
 
 ###
@@ -39,11 +43,14 @@ Content-Type: application/json
 Accept: application/json
 
 {
+  "placa": "ABC1D23",
   "marca": "Toyota",
   "modelo": "Corolla XEi",
   "ano": 2025,
-  "placa": "ABC1D23",
-  "cor": "Preto"
+  "cor": "Preto",
+  "tipoVeiculo": "CARRO",
+  "observacoes": "Veículo atualizado para teste",
+  "idCliente": {{idCliente}}
 }
 
 ###
@@ -51,3 +58,4 @@ Accept: application/json
 ### Excluir veículo
 DELETE {{baseUrl}}/{{veiculoId}}
 Authorization: Bearer {{authToken}}
+Accept: application/json
