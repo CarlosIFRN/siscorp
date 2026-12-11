@@ -1,34 +1,39 @@
+
 package com.example.demo.model;
 
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "cliente")
+@Table(name = "clientes")
 public class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_cliente", nullable = false, unique = true)
+    @Column(name = "id_cliente")
     private Integer idCliente;
 
-    @Column(name = "nome_cliente", nullable = false)
+    @Column(name = "nome_cliente", nullable = false, length = 100)
     private String nomeCliente;
 
-    @Column(name = "email_cliente", nullable = false)
+    @Column(name = "email_cliente", nullable = false, length = 100)
     private String emailCliente;
 
-    @Column(name = "telefone_cliente", nullable = false)
+    @Column(name = "telefone_cliente", nullable = false, length = 20)
     private String telefoneCliente;
 
-    public Cliente(){
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_empresa", nullable = false)
+    private Empresa empresa;
+
+    public Cliente() {
     }
 
     public Integer getIdCliente() {
         return idCliente;
     }
 
-    public void setIdCliente(Integer idClente) {
-        this.idCliente = idClente;
+    public void setIdCliente(Integer idCliente) {
+        this.idCliente = idCliente;
     }
 
     public String getNomeCliente() {
@@ -51,7 +56,15 @@ public class Cliente {
         return telefoneCliente;
     }
 
-    public void setTelefoneCliente(String telefoneCleinte) {
-        this.telefoneCliente = telefoneCleinte;
+    public void setTelefoneCliente(String telefoneCliente) {
+        this.telefoneCliente = telefoneCliente;
+    }
+
+    public Empresa getEmpresa() {
+        return empresa;
+    }
+
+    public void setEmpresa(Empresa empresa) {
+        this.empresa = empresa;
     }
 }

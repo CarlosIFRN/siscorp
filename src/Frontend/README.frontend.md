@@ -26,15 +26,13 @@ Para abrir em outro computador da mesma rede, execute frontend e backend no comp
 | `/financeiro` | Caixa diário com OS a receber, movimentações, despesas e fechamento. |
 | `/usuarios` | Interface HTTP para o CRUD de usuários; o acesso à API exige autenticação Admin. |
 
-## Escopo desta entrega
+## Integração com o backend
 
-O Angular usa `HttpClient` e o proxy `src/proxy.conf.json` para enviar `/api/**` ao Spring Boot em `127.0.0.1:8080` durante `npm start`. Inicie o backend separadamente. A tela `/entrar` valida e-mail e senha em `GET /api/auth/me` com HTTP Basic. Depois, o interceptor envia o cabeçalho `Authorization` nas demais chamadas `/api/**`. Dashboard, Agenda, Pátio e Financeiro exigem conta `Admin` ou `Funcionario`; Usuários exige `Admin`. O formulário `/agendar` continua público. Um `401` em uma chamada autenticada descarta a conta no Angular e volta ao login.
 
-As credenciais ficam somente na memória da aba, sem `localStorage` ou `sessionStorage`. Atualizar ou fechar a aba exige novo login. O botão Sair descarta as credenciais do Angular; o navegador ainda pode reter credenciais HTTP Basic no próprio cache. Para uso fora de uma demonstração local, use HTTPS e autenticação com sessão ou token revogável.
 
 O CRUD de Usuários consome `/api/usuarios`. A seção **Agendamentos do servidor**, no topo da Agenda, lista, cria, altera status e exclui registros em `/api/agendamentos`. Ambas usam a conta conectada e não exibem dados locais como se fossem registros do servidor. A criação de agendamento pede IDs de veículo e serviço já existentes porque a API não devolve seus detalhes e ainda não há endpoint de veículos para preencher o formulário automaticamente. Os endpoints de clientes e serviços existem apenas no perfil `db` e não são usados nesta interface.
 
-O calendário abaixo dessa seção, o formulário público, o Dashboard, o Pátio/OS e o Financeiro ainda usam dados locais. Reservas do formulário público ficam no `localStorage` deste navegador e não são compartilhadas com o servidor nem com outros dispositivos. A agenda local começa vazia, sem agendamentos de exemplo. Esta entrega altera apenas o frontend.
+O calendário abaixo dessa seção, o formulário público, o Dashboard, o Pátio/OS e o Financeiro ainda usam dados locais. Reservas do formulário público ficam no `localStorage` deste navegador e não são compartilhadas com o servidor nem com outros dispositivos. A agenda local começa vazia, sem agendamentos de exemplo. A integração do login altera o frontend sobre o backend de autenticação já presente na branch.
 
 O dashboard calcula os indicadores operacionais a partir da agenda local. Os indicadores financeiros aparecem sem valor até que pagamentos e ordens de serviço sejam integrados ao frontend; agendamentos não são tratados como receita recebida.
 
@@ -42,7 +40,7 @@ O Pátio usa `PatioService` e guarda OS no `localStorage` deste navegador. Come�
 
 O Financeiro usa `FinanceService` e guarda lançamentos e fechamentos no `localStorage` deste navegador. Permite baixa manual integral de OS em `Pronto` ou `Entregue` por dinheiro, Pix ou cartão, sem guardar dados do cartão ou chave Pix. Impede baixa duplicada, registra despesas com categoria e forma de saída, calcula saldo e dinheiro esperado, e exige confirmação antes do fechamento. O fechamento bloqueia novos lançamentos locais na data. A interface usa o perfil autenticado: FUNCIONARIO consulta o dia e registra recebimentos; ADMIN também registra despesas, fecha o caixa e consulta fechamentos anteriores. **Esses dados ainda são locais e não são protegidos pela API financeira**, conforme a issue #29.
 
-A integração completa ainda precisa de APIs de veículos, de detalhes de clientes/serviços nos agendamentos, de OS, serviços/preços, funcionários, movimentações financeiras e fechamento. A autenticação HTTP Basic do backend protege usuários e agendamentos. Os dados locais do formulário público, Pátio e Financeiro continuam independentes entre navegadores até a integração dessas APIs.
+
 
 ```powershell
 npm run build
