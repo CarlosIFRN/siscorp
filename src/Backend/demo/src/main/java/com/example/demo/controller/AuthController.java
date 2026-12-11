@@ -1,3 +1,4 @@
+
 package com.example.demo.controller;
 
 import com.example.demo.dto.AuthResponseDTO;
@@ -6,9 +7,12 @@ import com.example.demo.dto.UsuarioResponseDTO;
 import com.example.demo.repository.UsuarioRepository;
 import com.example.demo.service.AuthService;
 import com.example.demo.service.TokenService;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+
 import java.security.Principal;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
@@ -27,13 +31,18 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
+
     private static final String REFRESH_COOKIE = "CWOS_REFRESH";
+
     private final AuthService authService;
     private final TokenService tokens;
     private final UsuarioRepository usuarios;
     private final boolean cookieSeguro;
 
-    public AuthController(AuthService authService, TokenService tokens, UsuarioRepository usuarios,
+    public AuthController(
+            AuthService authService,
+            TokenService tokens,
+            UsuarioRepository usuarios,
             @Value("${cwos.auth.secure-cookie:true}") boolean cookieSeguro) {
         this.authService = authService;
         this.tokens = tokens;
@@ -49,7 +58,8 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponseDTO> login(@Valid @RequestBody LoginRequestDTO request) {
+    public ResponseEntity<AuthResponseDTO> login(
+            @Valid @RequestBody LoginRequestDTO request) {
         return responder(authService.login(request.email(), request.senha()));
     }
 
@@ -62,30 +72,52 @@ public class AuthController {
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(
             @CookieValue(value = REFRESH_COOKIE, required = false) String refreshToken) {
+
         authService.logout(refreshToken);
+
         ResponseCookie cookie = ResponseCookie.from(REFRESH_COOKIE, "")
-                .httpOnly(true).secure(cookieSeguro).sameSite("Strict")
-                .path("/api/auth").maxAge(0).build();
+                .httpOnly(true)
+                .secure(cookieSeguro)
+                .sameSite("Strict")
+                .path("/api/auth")
+                .maxAge(0)
+                .build();
+
         return ResponseEntity.noContent()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
-                .cacheControl(CacheControl.noStore()).build();
+                .cacheControl(CacheControl.noStore())
+                .build();
     }
 
     @GetMapping("/me")
     public UsuarioResponseDTO me(Principal principal) {
         return usuarios.findByEmailUsuario(principal.getName())
                 .map(UsuarioResponseDTO::de)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.UNAUTHORIZED));
     }
 
     private ResponseEntity<AuthResponseDTO> responder(AuthService.Tokens emitidos) {
-        ResponseCookie cookie = ResponseCookie.from(REFRESH_COOKIE, emitidos.refreshToken())
-                .httpOnly(true).secure(cookieSeguro).sameSite("Strict")
-                .path("/api/auth").maxAge(tokens.duracaoRefresh()).build();
-        AuthResponseDTO corpo = new AuthResponseDTO(emitidos.accessToken(), "Bearer",
-                emitidos.expiresIn(), emitidos.usuario());
+
+        ResponseCookie cookie = ResponseCookie.from(
+                        REFRESH_COOKIE, emitidos.refreshToken())
+                .httpOnly(true)
+                .secure(cookieSeguro)
+                .sameSite("Strict")
+                .path("/api/auth")
+                .maxAge(tokens.duracaoRefresh())
+                .build();
+
+        AuthResponseDTO corpo = new AuthResponseDTO(
+                emitidos.accessToken(),
+                "Bearer",
+                emitidos.expiresIn(),
+                emitidos.usuario()
+        );
+
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
-                .cacheControl(CacheControl.noStore()).body(corpo);
+                .cacheControl(CacheControl.noStore())
+                .body(corpo);
     }
 }
