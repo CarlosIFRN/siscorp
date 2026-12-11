@@ -84,4 +84,19 @@
 
     <footer class="auth-main-footer">É cliente? <a routerLink="/agendar">Agende uma lavagem <app-icon name="arrow" /></a></footer>
   </main>
+=======
+<div class="login-shell">
+  <section class="login-card" aria-labelledby="login-title">
+    <a routerLink="/agendar" class="public-brand" aria-label="CWOS, agendamento público"><span><app-icon name="drop" /></span><strong>CWOS<small>Chrono Washing</small></strong></a>
+    <span class="eyebrow">ÁREA DE GESTÃO</span>
+    <h1 id="login-title" tabindex="-1">Entrar</h1>
+    <p>Use o e-mail e a senha cadastrados pelo administrador para acessar a gestão.</p>
+    <form (ngSubmit)="submit()" #loginForm="ngForm">
+      <label for="login-email">E-mail<input id="login-email" name="email" type="email" autocomplete="username" [(ngModel)]="email" required email></label>
+      <label for="login-password">Senha<input id="login-password" name="password" type="password" autocomplete="current-password" [(ngModel)]="password" required></label>
+      @if (error()) { <p class="login-error" role="alert">{{ error() }}</p> }
+      <button type="submit" class="public-primary" [disabled]="submitting() || loginForm.invalid">{{ submitting() ? 'Entrando…' : 'Entrar' }}</button>
+    </form>
+    <a routerLink="/agendar" class="login-back">Voltar ao agendamento público</a>
+  </section>
 </div>

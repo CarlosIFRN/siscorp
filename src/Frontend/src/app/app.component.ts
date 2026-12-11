@@ -41,6 +41,11 @@ export class AppComponent {
     }
   }
   toggleAccountMenu(): void { this.accountMenuOpen.update(value => !value); this.accountPanel.set('menu'); }
+  logout(): void {
+    this.auth.logout();
+    this.accountMenuOpen.set(false);
+    void this.router.navigateByUrl('/entrar');
+  }
   @HostListener('document:click', ['$event']) onDocumentClick(event: MouseEvent): void {
     if (event.target instanceof Element && !event.target.closest('.admin-account')) this.accountMenuOpen.set(false);
   }

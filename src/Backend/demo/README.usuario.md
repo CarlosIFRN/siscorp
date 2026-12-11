@@ -28,4 +28,4 @@ Essas rotas exigem o papel `Admin`. Para criar uma conta, selecione uma empresa 
 }
 ```
 
-`tipoUsuario` pode ser `Cliente`, `Funcionario` ou `Admin`; se omitido na criação, assume `Funcionario`. Na atualização, omitir `senha`, `tipoUsuario` ou `idEmpresa` mantém o valor anterior. A resposta não inclui a senha. E-mail duplicado retorna 409; usuário ou empresa inexistente retorna 404.
+
