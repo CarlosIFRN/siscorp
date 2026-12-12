@@ -1,53 +1,180 @@
-@baseUrl = http://localhost:8080/api/veiculos
+# CWOS: requisições dos sete controllers (perfil db,demo).
+# Preencha os IDs conforme as respostas. Não salve senhas ou tokens reais no Git.
+# Auth: execute /auth/csrf, copie XSRF-TOKEN; execute /auth/login,
+# copie accessToken e o cookie CWOS_REFRESH. Refresh rotaciona o cookie.
+# POSTs de auth exigem o cookie XSRF-TOKEN e o cabeçalho X-XSRF-TOKEN.
+
+@baseUrl = http://localhost:8080/api
+@email = admin@exemplo.com
+@senha = substitua-pela-senha
+@csrfToken = cole-XSRF-TOKEN
+@accessToken = cole-accessToken
+@refreshToken = cole-CWOS_REFRESH
+@empresaId = 1
+@usuarioId = 1
+@clienteId = 1
 @veiculoId = 1
-@authToken = seu_token_jwt_aqui
+@servicoId = 1
+@agendamentoId = 1
 
-### Listar todos os veículos
-GET {{baseUrl}}
-Authorization: Bearer {{authToken}}
-Accept: application/json
+### AuthController - obter CSRF (público)
+GET {{baseUrl}}/auth/csrf
 
-###
-
-### Buscar veículo por ID
-GET {{baseUrl}}/{{veiculoId}}
-Authorization: Bearer {{authToken}}
-Accept: application/json
-
-###
-
-### Cadastrar novo veículo
-POST {{baseUrl}}
-Authorization: Bearer {{authToken}}
+### AuthController - login (público)
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
-Accept: application/json
+Cookie: XSRF-TOKEN={{csrfToken}}
+X-XSRF-TOKEN: {{csrfToken}}
 
-{
-  "marca": "Toyota",
-  "modelo": "Corolla",
-  "ano": 2024,
-  "placa": "ABC1D23",
-  "cor": "Prata"
-}
+{"email":"{{email}}","senha":"{{senha}}"}
 
-###
+### AuthController - consultar usuário autenticado
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
 
-### Atualizar veículo existente
-PUT {{baseUrl}}/{{veiculoId}}
-Authorization: Bearer {{authToken}}
+### AuthController - renovar token (copie o novo accessToken e cookie)
+POST {{baseUrl}}/auth/refresh
+Cookie: XSRF-TOKEN={{csrfToken}}; CWOS_REFRESH={{refreshToken}}
+X-XSRF-TOKEN: {{csrfToken}}
+
+### AuthController - sair
+POST {{baseUrl}}/auth/logout
+Cookie: XSRF-TOKEN={{csrfToken}}; CWOS_REFRESH={{refreshToken}}
+X-XSRF-TOKEN: {{csrfToken}}
+
+### EmpresaController - listar (Admin)
+GET {{baseUrl}}/empresas
+Authorization: Bearer {{accessToken}}
+
+### UsuarioController - listar (Admin; filtro ativo opcional)
+GET {{baseUrl}}/usuarios?ativo=true
+Authorization: Bearer {{accessToken}}
+
+### UsuarioController - buscar
+GET {{baseUrl}}/usuarios/{{usuarioId}}
+Authorization: Bearer {{accessToken}}
+
+### UsuarioController - criar funcionário
+POST {{baseUrl}}/usuarios
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
-Accept: application/json
 
-{
-  "marca": "Toyota",
-  "modelo": "Corolla XEi",
-  "ano": 2025,
-  "placa": "ABC1D23",
-  "cor": "Preto"
-}
+{"nome":"Ana Silva","email":"ana@example.com","senha":"senhaForte123","telefone":"84999990000","tipoUsuario":"Funcionario","idEmpresa":{{empresaId}}}
 
-###
+### UsuarioController - atualizar (senha, tipoUsuario e idEmpresa opcionais)
+PUT {{baseUrl}}/usuarios/{{usuarioId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
 
-### Excluir veículo
-DELETE {{baseUrl}}/{{veiculoId}}
-Authorization: Bearer {{authToken}}
+{"nome":"Ana Silva","email":"ana@example.com","telefone":"84999990000"}
+
+### UsuarioController - desativar
+DELETE {{baseUrl}}/usuarios/{{usuarioId}}
+Authorization: Bearer {{accessToken}}
+
+### UsuarioController - reativar
+PATCH {{baseUrl}}/usuarios/{{usuarioId}}/reativar
+Authorization: Bearer {{accessToken}}
+
+### ClienteController - listar (Admin ou Funcionario; perfil db)
+GET {{baseUrl}}/clientes
+Authorization: Bearer {{accessToken}}
+
+### ClienteController - buscar
+GET {{baseUrl}}/clientes/{{clienteId}}
+Authorization: Bearer {{accessToken}}
+
+### ClienteController - criar
+POST {{baseUrl}}/clientes
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"nomeCliente":"Maria Souza","emailCliente":"maria@example.com","telefoneCliente":"84999991111"}
+
+### ClienteController - atualizar
+PUT {{baseUrl}}/clientes/{{clienteId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"nomeCliente":"Maria Souza","emailCliente":"maria@example.com","telefoneCliente":"84999992222"}
+
+### ClienteController - excluir
+DELETE {{baseUrl}}/clientes/{{clienteId}}
+Authorization: Bearer {{accessToken}}
+
+### VeiculoController - listar (Admin ou Funcionario; perfil db)
+GET {{baseUrl}}/veiculos
+Authorization: Bearer {{accessToken}}
+
+### VeiculoController - buscar
+GET {{baseUrl}}/veiculos/{{veiculoId}}
+Authorization: Bearer {{accessToken}}
+
+### VeiculoController - criar
+POST {{baseUrl}}/veiculos
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"placa":"ABC1D23","marca":"Toyota","modelo":"Corolla","ano":2024,"cor":"Prata","tipoVeiculo":"CARRO","observacoes":"Sem observações","idCliente":{{clienteId}}}
+
+### VeiculoController - atualizar
+PUT {{baseUrl}}/veiculos/{{veiculoId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"placa":"ABC1D23","marca":"Toyota","modelo":"Corolla XEi","ano":2025,"cor":"Preto","tipoVeiculo":"CARRO","observacoes":"Revisado","idCliente":{{clienteId}}}
+
+### VeiculoController - excluir
+DELETE {{baseUrl}}/veiculos/{{veiculoId}}
+Authorization: Bearer {{accessToken}}
+
+### ServicoController - listar ativos (público; perfil db)
+GET {{baseUrl}}/servicos/ativos/{{empresaId}}
+
+### ServicoController - listar todos da empresa (Admin)
+GET {{baseUrl}}/servicos/empresa/{{empresaId}}
+Authorization: Bearer {{accessToken}}
+
+### ServicoController - criar (Admin)
+POST {{baseUrl}}/servicos
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"idEmpresa":{{empresaId}},"nomeServico":"Lavagem simples","valor":50.00,"duracaoMinutos":30}
+
+### ServicoController - atualizar (Admin)
+PUT {{baseUrl}}/servicos/{{servicoId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"idEmpresa":{{empresaId}},"nomeServico":"Lavagem completa","valor":80.00,"duracaoMinutos":60}
+
+### ServicoController - desativar (Admin)
+DELETE {{baseUrl}}/servicos/{{servicoId}}
+Authorization: Bearer {{accessToken}}
+
+### AgendamentoController - listar (Admin ou Funcionario; filtro data opcional)
+GET {{baseUrl}}/agendamentos?data=2026-12-12
+Authorization: Bearer {{accessToken}}
+
+### AgendamentoController - buscar
+GET {{baseUrl}}/agendamentos/{{agendamentoId}}
+Authorization: Bearer {{accessToken}}
+
+### AgendamentoController - criar
+POST {{baseUrl}}/agendamentos
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"idVeiculo":{{veiculoId}},"idServico":{{servicoId}},"dataHora":"2026-12-15T14:00:00","status":"AGENDADO"}
+
+### AgendamentoController - atualizar
+PUT {{baseUrl}}/agendamentos/{{agendamentoId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"idVeiculo":{{veiculoId}},"idServico":{{servicoId}},"dataHora":"2026-12-15T15:00:00","status":"EM_LAVAGEM"}
+
+### AgendamentoController - excluir
+DELETE {{baseUrl}}/agendamentos/{{agendamentoId}}
+Authorization: Bearer {{accessToken}}
