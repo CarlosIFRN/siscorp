@@ -1,6 +1,6 @@
 # CRUD de usuários
 
-O backend usa Spring Data JPA e Spring Security. O perfil padrão `local` usa H2 em arquivo (`data/cwos.mv.db`). Para PostgreSQL, configure `DB_PASSWORD`, `CWOS_JWT_SECRET` e inicie com `--spring.profiles.active=db,demo`. `DB_URL` e `DB_USERNAME` são opcionais; os padrões são `jdbc:postgresql://localhost:5432/cwos` e `postgres`. O servidor PostgreSQL precisa estar em execução.
+O backend usa Spring Data JPA e Spring Security. O perfil padrão agora é `db,demo` com PostgreSQL. Siga `README.docker.md` na raiz para iniciar o banco compartilhado e a API. O perfil `local` com H2 continua disponível explicitamente para testes locais (`SPRING_PROFILES_ACTIVE=local`); suas contas não são copiadas para o PostgreSQL.
 
 O perfil `demo` cria pelo JPA a empresa fictícia Lava Jato CWOS Demo. Para criar as quatro contas em um banco novo, configure as variáveis de senha indicadas em `README.auth.md`; nenhuma senha fica no repositório. Mateus e Diogo são administradores; João e Laércio são funcionários. Telefones são dados fictícios. O perfil `local` também cria a empresa e o administrador inicial `admin@cwos.local`.
 
