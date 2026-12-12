@@ -3,3 +3,4 @@
 /siscorp/
 /src/Backend/demo/target/
 /src/Backend/demo/data/*.db
+/.env

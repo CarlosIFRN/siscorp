@@ -2,6 +2,8 @@
 
 O banco de dados do projeto CWOS (Chrono Washing Operational System) utiliza PostgreSQL.
 
+Para iniciar o PostgreSQL com Docker Compose e conectar o Spring Boot, consulte `README.docker.md` na raiz. O perfil `db,demo` gera o esquema inicial com JPA; os scripts abaixo servem para montagem manual ou atualização de bancos existentes.
+
 ## Estrutura
 
 Os scripts SQL estão organizados na seguinte ordem:
