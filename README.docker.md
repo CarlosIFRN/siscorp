@@ -2,18 +2,25 @@
 
 Execute **um** PostgreSQL no computador servidor, junto com o Spring Boot e o Angular. Todos os colegas abrem o frontend nesse computador pela rede; o navegador chama a mesma API, que usa o mesmo banco. O Compose não precisa rodar nos computadores dos colegas.
 
-## Preparar o servidor (Windows)
+## Preparar o servidor (Windows com Ubuntu no WSL 2)
 
-Instale Docker Desktop, Java 25 e Node.js 22. Na raiz do repositório:
+Instale Java 25 e Node.js 22 no Windows e Docker Engine com o plugin Compose no Ubuntu do WSL 2. O Docker Desktop não é necessário. Na raiz do repositório:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Edite `.env` e preencha somente `DB_PASSWORD` (senha de **conexão do PostgreSQL**, não de usuário do sistema) e `CWOS_JWT_SECRET` (ao menos 32 caracteres). Não publique esse arquivo. Se você já criou um `.env` antigo, remova dele as linhas `CWOS_ADMIN_*` e `CWOS_DEMO_*_PASSWORD`; o script de inicialização recusa essas entradas.
+Edite `.env` e preencha `DB_PASSWORD` (senha de **conexão do PostgreSQL**, não de usuário do sistema) e `CWOS_JWT_SECRET` (ao menos 32 caracteres). `DB_PORT` é opcional e usa 5432 por padrão; se essa porta já estiver ocupada no Windows, use outra, como 5434. Não publique esse arquivo. Se você já criou um `.env` antigo, remova dele as linhas `CWOS_ADMIN_*` e `CWOS_DEMO_*_PASSWORD`; o script de inicialização recusa essas entradas.
+
+No terminal Ubuntu, acesse a pasta do repositório em `/mnt/c/...` e mantenha esse terminal aberto enquanto o banco estiver em uso. O WSL pode encerrar a distribuição quando não há sessão aberta, mesmo com o serviço Docker ativo. Execute:
+
+```bash
+docker compose up -d --wait db
+```
+
+No PowerShell, na raiz do repositório, inicie a API:
 
 ```powershell
-docker compose up -d --wait db
 .\scripts\start-backend.ps1
 ```
 
@@ -27,7 +34,7 @@ npm ci
 npm start -- --host 0.0.0.0
 ```
 
-Cada colega abre `http://IP_DO_SERVIDOR:4200/entrar` e entra com sua própria conta criada no PostgreSQL. Libere a porta 4200 no firewall do servidor para a rede local. A porta 5432 do PostgreSQL fica acessível apenas no próprio servidor; o backend a utiliza em `127.0.0.1:5432`. O proxy Angular encaminha `/api/**` ao backend em `127.0.0.1:8080` no servidor.
+Cada colega abre `http://IP_DO_SERVIDOR:4200/entrar` e entra com sua própria conta criada no PostgreSQL. Libere a porta 4200 no firewall do servidor para a rede local. A porta configurada em `DB_PORT` para o PostgreSQL fica acessível apenas no próprio servidor; o backend a utiliza em `127.0.0.1:DB_PORT`. O proxy Angular encaminha `/api/**` ao backend em `127.0.0.1:8080` no servidor.
 
 ## Dados existentes
 
