@@ -1,8 +1,8 @@
 # CRUD de usuários
 
-O backend usa Spring Data JPA e Spring Security. O perfil padrão agora é `db,demo` com PostgreSQL. Siga `README.docker.md` na raiz para iniciar o banco compartilhado e a API. O perfil `local` com H2 continua disponível explicitamente para testes locais (`SPRING_PROFILES_ACTIVE=local`); suas contas não são copiadas para o PostgreSQL.
+O backend usa Spring Data JPA e Spring Security com PostgreSQL. O perfil padrão é `db,demo`. Siga `README.docker.md` na raiz para iniciar o banco compartilhado e a API. Os testes de integração usam outro PostgreSQL, na porta 5433.
 
-O perfil `demo` cria pelo JPA a empresa fictícia Lava Jato CWOS Demo. Para criar as quatro contas em um banco novo, configure as variáveis de senha indicadas em `README.auth.md`; nenhuma senha fica no repositório. Mateus e Diogo são administradores; João e Laércio são funcionários. Telefones são dados fictícios. O perfil `local` também cria a empresa e o administrador inicial `admin@cwos.local`.
+O perfil `demo` cria pelo JPA a empresa fictícia Lava Jato CWOS Demo. Para criar as quatro contas em um banco novo, configure as variáveis de senha indicadas em `README.auth.md`; nenhuma senha fica no repositório. Mateus e Diogo são administradores; João e Laércio são funcionários. Telefones são dados fictícios. O administrador inicial é definido por `CWOS_ADMIN_EMAIL` e `CWOS_ADMIN_PASSWORD`.
 
 Faça login em `POST /api/auth/login` e use o JWT no cabeçalho `Authorization: Bearer <token>`. Consulte `README.auth.md` para o fluxo de CSRF, renovação e logout. O último administrador ativo não pode ser desativado nem rebaixado.
 
