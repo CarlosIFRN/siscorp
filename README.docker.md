@@ -10,12 +10,14 @@ Instale Docker Desktop, Java 25 e Node.js 22. Na raiz do repositório:
 Copy-Item .env.example .env
 ```
 
-Edite `.env` e preencha `DB_PASSWORD`, `CWOS_JWT_SECRET` (ao menos 32 caracteres), `CWOS_ADMIN_EMAIL` e `CWOS_ADMIN_PASSWORD` (ao menos 8 caracteres). Não publique esse arquivo. O e-mail e a senha de administrador são usados somente se ainda não houver um administrador ativo no banco. As senhas opcionais `CWOS_DEMO_*_PASSWORD` criam contas de demonstração ausentes; senhas de contas já existentes não são alteradas.
+Edite `.env` e preencha somente `DB_PASSWORD` (senha de **conexão do PostgreSQL**, não de usuário do sistema) e `CWOS_JWT_SECRET` (ao menos 32 caracteres). Não publique esse arquivo. Se você já criou um `.env` antigo, remova dele as linhas `CWOS_ADMIN_*` e `CWOS_DEMO_*_PASSWORD`; o script de inicialização recusa essas entradas.
 
 ```powershell
 docker compose up -d --wait db
 .\scripts\start-backend.ps1
 ```
+
+Na primeira instalação, depois que a API iniciar, abra outro PowerShell na raiz e execute `./scripts/create-admin.ps1`. O comando pede o e-mail e a senha do primeiro administrador sem salvá-los em `.env`; o PostgreSQL grava apenas o hash BCrypt da senha. Execute esse comando apenas uma vez. Entre como administrador e cadastre os colegas na página Usuários.
 
 Em outro terminal no servidor:
 
@@ -29,7 +31,7 @@ Cada colega abre `http://IP_DO_SERVIDOR:4200/entrar` e entra com sua própria co
 
 ## Dados existentes
 
-O volume `cwos_postgres_data` mantém os dados quando o contêiner é reiniciado. **Contas do banco antigo não são copiadas automaticamente.** Inicie com a conta administradora definida em `.env` e cadastre os colegas novamente pela página Usuários. Evite `docker compose down -v`, pois isso apaga o volume e as contas.
+O volume `cwos_postgres_data` mantém os dados quando o contêiner é reiniciado. **Contas do banco antigo não são copiadas automaticamente.** Cadastre os colegas novamente pela página Usuários. Evite `docker compose down -v`, pois isso apaga o volume e as contas.
 
 O Compose centraliza as contas e os dados que já passam pela API. O formulário público, o calendário local, o Dashboard, o Pátio/OS e o Financeiro ainda têm dados guardados no navegador e exigem integração própria com a API para ficarem compartilhados.
 
