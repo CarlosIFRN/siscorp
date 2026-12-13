@@ -28,10 +28,9 @@ import org.springframework.web.server.ResponseStatusException;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:usuarios;MODE=PostgreSQL;DB_CLOSE_DELAY=-1",
-        "spring.datasource.driver-class-name=org.h2.Driver",
-        "spring.datasource.username=sa",
-        "spring.datasource.password=",
+        "spring.datasource.url=jdbc:postgresql://127.0.0.1:5433/cwos_test",
+        "spring.datasource.username=cwos_test",
+        "spring.datasource.password=cwos_test_only",
         "spring.jpa.hibernate.ddl-auto=create-drop",
         "cwos.jwt.secret=chave-local-de-testes-CWOS-2026-comprimento-superior-a-32"
 })

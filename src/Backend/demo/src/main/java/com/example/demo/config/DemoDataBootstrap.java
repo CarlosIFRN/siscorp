@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
-@Profile({"local", "demo"})
+@Profile("demo")
 @Order(1)
 public class DemoDataBootstrap implements ApplicationRunner {
     private static final String CNPJ = "99.999.999/0001-99";

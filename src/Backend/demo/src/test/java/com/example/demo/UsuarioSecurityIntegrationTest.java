@@ -33,16 +33,16 @@ import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {
-                "spring.datasource.url=jdbc:h2:mem:auth;DB_CLOSE_DELAY=-1",
-                "spring.datasource.username=sa",
-                "spring.datasource.password=",
+                "spring.datasource.url=jdbc:postgresql://127.0.0.1:5433/cwos_test",
+                "spring.datasource.username=cwos_test",
+                "spring.datasource.password=cwos_test_only",
                 "spring.jpa.hibernate.ddl-auto=create-drop",
                 "cwos.bootstrap-admin.email=admin@test.local",
                 "cwos.bootstrap-admin.password=SenhaAdmin123",
                 "cwos.jwt.secret=chave-local-de-testes-CWOS-2026-comprimento-superior-a-32"
         }
 )
-@ActiveProfiles("local")
+@ActiveProfiles("db")
 class UsuarioSecurityIntegrationTest {
 
     @Value("${local.server.port}")

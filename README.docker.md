@@ -4,7 +4,7 @@ Execute **um** PostgreSQL no computador servidor, junto com o Spring Boot e o An
 
 ## Preparar o servidor (Windows)
 
-Instale Docker Desktop, Java 21 e Node.js 22. Na raiz do repositório:
+Instale Docker Desktop, Java 25 e Node.js 22. Na raiz do repositório:
 
 ```powershell
 Copy-Item .env.example .env
@@ -29,8 +29,20 @@ Cada colega abre `http://IP_DO_SERVIDOR:4200/entrar` e entra com sua própria co
 
 ## Dados existentes
 
-O volume `cwos_postgres_data` mantém os dados quando o contêiner é reiniciado. **As contas que estavam no H2 não são copiadas automaticamente para o PostgreSQL.** Inicie com a conta administradora definida em `.env` e cadastre os colegas novamente pela página Usuários; use as mesmas senhas se quiser preservar o acesso. Se precisar preservar outros registros do H2, faça uma migração específica antes de abandonar aquele banco. Evite `docker compose down -v`, pois isso apaga o volume e as contas.
+O volume `cwos_postgres_data` mantém os dados quando o contêiner é reiniciado. **Contas do banco antigo não são copiadas automaticamente.** Inicie com a conta administradora definida em `.env` e cadastre os colegas novamente pela página Usuários. Evite `docker compose down -v`, pois isso apaga o volume e as contas.
 
 O Compose centraliza as contas e os dados que já passam pela API. O formulário público, o calendário local, o Dashboard, o Pátio/OS e o Financeiro ainda têm dados guardados no navegador e exigem integração própria com a API para ficarem compartilhados.
 
 Para conferir o banco: `docker compose ps`. Para parar: `docker compose down` (mantém o volume).
+
+## Testes de integração
+
+Os testes usam uma instância PostgreSQL isolada, na porta local 5433, sem volume persistente. Inicie-a antes dos testes:
+
+```powershell
+docker compose --profile test up -d --wait db-test
+cd src/Backend/demo
+.\mvnw.cmd test
+```
+
+O banco de teste usa credenciais fixas apenas para desenvolvimento e não fica exposto na rede. Ele é separado do banco `cwos` da equipe. Para parar, volte à raiz e execute `docker compose --profile test down`.

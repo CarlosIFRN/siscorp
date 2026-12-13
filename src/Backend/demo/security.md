@@ -144,9 +144,7 @@ As respostas de erro são configuradas para retornar informações em formato JS
 
 A aplicação utiliza configurações específicas por perfil.
 
-No ambiente local, utiliza-se banco H2 e configurações destinadas ao desenvolvimento.
-
-No perfil `db`, a conexão utiliza PostgreSQL e as configurações de segurança devem ser fornecidas por variáveis de ambiente.
+O perfil `db` conecta ao PostgreSQL e exige as configurações de segurança em variáveis de ambiente. O perfil `demo` habilita a atualização do esquema e cookies para desenvolvimento em HTTP.
 
 A chave JWT deve ser mantida em configuração externa e possuir pelo menos 32 bytes. Senhas, chaves e credenciais reais não devem ser publicadas no repositório.
 

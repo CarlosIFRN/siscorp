@@ -19,7 +19,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {
-                "spring.datasource.url=jdbc:h2:mem:agenda;DB_CLOSE_DELAY=-1",
+                "spring.datasource.url=jdbc:postgresql://127.0.0.1:5433/cwos_test",
+                "spring.datasource.username=cwos_test",
+                "spring.datasource.password=cwos_test_only",
                 "spring.jpa.hibernate.ddl-auto=create-drop",
                 "cwos.bootstrap-admin.email=admin@agenda.local",
                 "cwos.bootstrap-admin.password=SenhaAdmin123",
@@ -27,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.*;
                 "cwos.auth.secure-cookie=false"
         }
 )
-@ActiveProfiles("local")
+@ActiveProfiles("db")
 class AgendamentoIntegrationTest {
 
     private static final String SENHA_FUNCIONARIO = "SenhaFunc123";
