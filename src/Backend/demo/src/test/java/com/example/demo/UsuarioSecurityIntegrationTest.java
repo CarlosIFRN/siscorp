@@ -27,6 +27,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.context.annotation.Import;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,6 +44,7 @@ import static org.junit.jupiter.api.Assertions.*;
         }
 )
 @ActiveProfiles("db")
+@Import(TestAdminBootstrap.class)
 class UsuarioSecurityIntegrationTest {
 
     @Value("${local.server.port}")

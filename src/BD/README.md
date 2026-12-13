@@ -34,7 +34,7 @@ Com o banco `cwos` selecionado, executar o arquivo:
 
 Com o banco `cwos` selecionado, executar `03_criar_usuarios.sql`. O script também pode ser executado em um banco já criado com os dois primeiros scripts.
 
-Depois, execute `04_criar_sessoes.sql`. Em bancos anteriores a esta alteração, execute `05_vincular_usuarios_empresas.sql`. Com os perfis Spring `db,demo`, o JPA também atualiza o esquema e cria uma empresa fictícia. As quatro contas de demonstração são criadas se as variáveis de senha descritas em `README.auth.md` estiverem configuradas.
+Depois, execute `04_criar_sessoes.sql`. Em bancos anteriores a esta alteração, execute `05_vincular_usuarios_empresas.sql`. Com os perfis Spring `db,demo`, o JPA também atualiza o esquema e cria uma empresa fictícia. O primeiro administrador é cadastrado pelo comando `scripts/create-admin.ps1`, e as demais contas pela página Usuários.
 
 ## Tabelas atuais
 
