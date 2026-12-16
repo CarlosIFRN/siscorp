@@ -89,7 +89,7 @@ class UsuarioSecurityIntegrationTest {
                 "funcionario@test.local",
                 "SenhaFunc123",
                 "84999990000",
-                TipoUsuario.Funcionario,
+                TipoUsuario.FUNCIONARIO,
                 empresa.getIdEmpresa()
         ));
 
@@ -163,7 +163,7 @@ class UsuarioSecurityIntegrationTest {
                 .orElseThrow();
 
         assertEquals(
-                TipoUsuario.Admin,
+                TipoUsuario.ADMIN,
                 adminPersistido.getTipoUsuario()
         );
     }
@@ -200,7 +200,7 @@ class UsuarioSecurityIntegrationTest {
                 "email": "funcionario.http@test.local",
                 "senha": "SenhaFunc123",
                 "telefone": "84999990001",
-                "tipoUsuario": "Funcionario",
+                "tipoUsuario": "FUNCIONARIO",
                 "idEmpresa": %d
             }
             """.formatted(empresa.getIdEmpresa());
@@ -223,7 +223,7 @@ class UsuarioSecurityIntegrationTest {
                 .orElseThrow();
 
         assertEquals(
-                TipoUsuario.Funcionario,
+                TipoUsuario.FUNCIONARIO,
                 funcionario.getTipoUsuario()
         );
 
@@ -233,7 +233,7 @@ class UsuarioSecurityIntegrationTest {
                 "email": "cliente.http@test.local",
                 "senha": "SenhaCli123",
                 "telefone": "84999990002",
-                "tipoUsuario": "Cliente",
+                "tipoUsuario": "CLIENTE",
                 "idEmpresa": %d
             }
             """.formatted(empresa.getIdEmpresa());
@@ -256,7 +256,7 @@ class UsuarioSecurityIntegrationTest {
                 .orElseThrow();
 
         assertEquals(
-                TipoUsuario.Cliente,
+                TipoUsuario.CLIENTE,
                 cliente.getTipoUsuario()
         );
     }

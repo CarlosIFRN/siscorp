@@ -88,7 +88,7 @@ class UsuarioDbIntegrationTest {
 
         assertEquals("Ana Silva", criado.nome());
         assertEquals("ana@example.com", criado.email());
-        assertEquals(TipoUsuario.Funcionario, criado.tipoUsuario());
+        assertEquals(TipoUsuario.FUNCIONARIO, criado.tipoUsuario());
 
         assertTrue(passwordEncoder.matches(
                 "SenhaForte123",
@@ -104,13 +104,13 @@ class UsuarioDbIntegrationTest {
                         "ana@example.com",
                         null,
                         "84988880000",
-                        TipoUsuario.Admin,
+                        TipoUsuario.ADMIN,
                         idEmpresa
                 )
         );
 
         assertEquals("Ana Atualizada", service.buscar(criado.id()).nome());
-        assertEquals(TipoUsuario.Admin, atualizado.tipoUsuario());
+        assertEquals(TipoUsuario.ADMIN, atualizado.tipoUsuario());
 
         assertTrue(passwordEncoder.matches(
                 "SenhaForte123",
@@ -138,7 +138,7 @@ class UsuarioDbIntegrationTest {
                 "reserva@example.com",
                 "SenhaForte789",
                 "84977770000",
-                TipoUsuario.Admin,
+                TipoUsuario.ADMIN,
                 idEmpresa
         ));
 

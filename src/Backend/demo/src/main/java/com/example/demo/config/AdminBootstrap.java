@@ -37,7 +37,7 @@ public class AdminBootstrap implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        if (email.isBlank() || senha.isBlank() || repository.existsByTipoUsuarioAndAtivoTrue(TipoUsuario.Admin)) {
+        if (email.isBlank() || senha.isBlank() || repository.existsByTipoUsuarioAndAtivoTrue(TipoUsuario.ADMIN)) {
             return;
         }
         if (senha.length() < 8) {
@@ -62,7 +62,7 @@ public class AdminBootstrap implements ApplicationRunner {
         admin.setEmailUsuario(normalizado);
         admin.setSenhaHash(passwordEncoder.encode(senha));
         admin.setTelefone("00000000000");
-        admin.setTipoUsuario(TipoUsuario.Admin);
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
         admin.setEmpresa(empresa);
 
         repository.saveAndFlush(admin);

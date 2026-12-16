@@ -51,13 +51,13 @@ public class DemoDataBootstrap implements ApplicationRunner {
             return empresas.save(nova);
         });
         criarSeAusente(empresa, "Mateus Gonçalves", "goncalves.mateus@escolar.ifrn.edu.br",
-                senhaMateus, "84999990001", TipoUsuario.Admin);
+                senhaMateus, "84999990001", TipoUsuario.ADMIN);
         criarSeAusente(empresa, "Diogo Ribeiro", "diogo.ribeiro@escolar.ifrn.edu.br",
-                senhaDiogo, "84999990002", TipoUsuario.Admin);
+                senhaDiogo, "84999990002", TipoUsuario.ADMIN);
         criarSeAusente(empresa, "João Vitor", "joao.vitor3@escolar.ifrn.edu.br",
-                senhaJoao, "84999990003", TipoUsuario.Funcionario);
+                senhaJoao, "84999990003", TipoUsuario.FUNCIONARIO);
         criarSeAusente(empresa, "Laércio", "laercio.f@escolar.ifrn.edu.br",
-                senhaLaercio, "84999990004", TipoUsuario.Funcionario);
+                senhaLaercio, "84999990004", TipoUsuario.FUNCIONARIO);
     }
 
     private void criarSeAusente(Empresa empresa, String nome, String email, String senha,

@@ -78,7 +78,7 @@ export class UsersComponent implements OnInit {
   }
 
   private emptyForm(): UserInput {
-    return { nome: '', email: '', telefone: '', senha: '', tipoUsuario: 'Funcionario', idEmpresa: null };
+    return { nome: '', email: '', telefone: '', senha: '', tipoUsuario: 'FUNCIONARIO', idEmpresa: null };
   }
 
   companyName(id: number | null | undefined): string {

@@ -16,5 +16,5 @@ export const adminGuard: CanActivateFn = async (_route, state) => {
   if (!await auth.restore()) {
     return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
   }
-  return auth.user()?.tipoUsuario === 'Admin' || router.parseUrl('/dashboard');
+  return auth.user()?.tipoUsuario === 'ADMIN' || router.parseUrl('/dashboard');
 };

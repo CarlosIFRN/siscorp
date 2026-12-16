@@ -8,7 +8,7 @@ export interface AuthUser {
   email: string;
   telefone: string;
   ativo: boolean;
-  tipoUsuario: 'Admin' | 'Funcionario' | 'Cliente';
+  tipoUsuario: 'ADMIN' | 'FUNCIONARIO' | 'CLIENTE';
   idEmpresa?: number | null;
 }
 

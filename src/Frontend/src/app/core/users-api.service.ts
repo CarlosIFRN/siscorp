@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-export type UserRole = 'Admin' | 'Funcionario' | 'Cliente';
+export type UserRole = 'ADMIN' | 'FUNCIONARIO' | 'CLIENTE';
 export interface ApiUser {
   id: number;
   nome: string;

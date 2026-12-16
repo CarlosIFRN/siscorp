@@ -7,7 +7,7 @@ import { AppointmentsApiService } from './appointments-api.service';
 describe('integração HTTP da API', () => {
   let http: HttpTestingController;
   const admin: ApiUser = { id: 1, nome: 'Ana', email: 'ana@example.com', telefone: '84999990000',
-    ativo: true, tipoUsuario: 'Admin' };
+    ativo: true, tipoUsuario: 'ADMIN' };
 
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: [
@@ -27,10 +27,10 @@ describe('integração HTTP da API', () => {
     expect((await list)[0].email).toBe(admin.email);
 
     const created = api.create({ nome: 'Bia', email: 'bia@example.com', telefone: '84999990001',
-      senha: 'senha1234', tipoUsuario: 'Funcionario' });
+      senha: 'senha1234', tipoUsuario: 'FUNCIONARIO' });
     const posted = http.expectOne('/api/usuarios');
     expect(posted.request.method).toBe('POST');
-    expect(posted.request.body.tipoUsuario).toBe('Funcionario');
+    expect(posted.request.body.tipoUsuario).toBe('FUNCIONARIO');
     posted.flush({ ...admin, id: 2, nome: 'Bia' });
     await created;
 
